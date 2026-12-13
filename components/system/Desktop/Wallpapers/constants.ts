@@ -16,9 +16,54 @@ export const WALLPAPER_PATHS: Record<
   string,
   () => Promise<{ default: WallpaperFunc; libs?: string[] }>
 > = {
+  COASTAL_LANDSCAPE: () =>
+    import("components/system/Desktop/Wallpapers/ShaderToy/CoastalLandscape"),
+  GALAXY: () => import("components/system/Desktop/Wallpapers/Galaxy"),
+  HEXELLS: () => import("components/system/Desktop/Wallpapers/hexells"),
+  MATRIX: () => import("components/system/Desktop/Wallpapers/Matrix"),
+  STABLE_DIFFUSION: () =>
+    import("components/system/Desktop/Wallpapers/StableDiffusion"),
+  VANTA: () => import("components/system/Desktop/Wallpapers/vantaWaves"),
 };
 
 export const WALLPAPER_WORKERS: Record<string, () => Worker> = {
+  COASTAL_LANDSCAPE: (): Worker =>
+    new Worker(
+      new URL(
+        "components/system/Desktop/Wallpapers/ShaderToy/CoastalLandscape/wallpaper.worker",
+        import.meta.url
+      ),
+      { name: "Wallpaper (Coastal Landscape)" }
+    ),
+  GALAXY: (): Worker =>
+    new Worker(
+      new URL(
+        "components/system/Desktop/Wallpapers/Galaxy/wallpaper.worker",
+        import.meta.url
+      ),
+      { name: "Wallpaper (Galaxy)" }
+    ),
+  HEXELLS: (): Worker =>
+    new Worker(
+      new URL(
+        "components/system/Desktop/Wallpapers/hexells/wallpaper.worker",
+        import.meta.url
+      ),
+      { name: "Wallpaper (Hexells)" }
+    ),
+  STABLE_DIFFUSION: (): Worker =>
+    new Worker(
+      new URL("components/apps/StableDiffusion/sd.worker", import.meta.url),
+      { name: "Wallpaper (Stable Diffusion)" }
+    ),
+  VANTA: (): Worker =>
+    new Worker(
+      new URL(
+        "components/system/Desktop/Wallpapers/vantaWaves/wallpaper.worker",
+        import.meta.url
+      ),
+      { name: "Wallpaper (Vanta Waves)" }
+    ),
 };
 
 export const WALLPAPER_WORKER_NAMES = Object.keys(WALLPAPER_WORKERS);
