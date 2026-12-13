@@ -108,12 +108,12 @@ const nextConfig = {
     config.module.rules.push(
       {
         include: path.resolve(__dirname, "node_modules/Burn-My-Windows"),
-        test: /\\.(frag|glsl|xml)$/,
+        test: /\.(frag|glsl|xml)$/,
         type: "asset/source",
       },
       {
         include: path.resolve(__dirname, "node_modules/stockfish/bin"),
-        test: /\\.(js|wasm)$/,
+        test: /\.(js|wasm)$/,
         type: "asset/resource",
       }
     );
