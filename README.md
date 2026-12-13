@@ -1,12 +1,6 @@
-## 🌌 **daedalOS** 🌌
+## 🌌 Windows 10 Simulator 🌌
 
 ## _Desktop environment in the browser_
-
-![Screenshot](https://raw.githubusercontent.com/DustinBrett/daedalOS/refs/heads/main/public/screenshot.png?raw=true)
-
-### Feature Overview
-
-[![Feature Overview](https://img.youtube.com/vi/djCqHH0SCmA/mqdefault.jpg)](https://www.youtube.com/watch?v=djCqHH0SCmA)
 
 # System 🧠
 
