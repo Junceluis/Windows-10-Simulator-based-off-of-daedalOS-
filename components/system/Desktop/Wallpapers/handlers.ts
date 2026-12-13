@@ -129,6 +129,13 @@ const createArtworkHandler =
   };
 
 export const wallpaperHandler: Record<string, WallpaperHandler> = {
+  WINDOWS_10_HERO: () => ({
+    fallbackBackground: "",
+    newWallpaperFit: "fill",
+    updateTimeout: MILLISECONDS_IN_DAY,
+    wallpaperUrl:
+      "https://raw.githubusercontent.com/windowsdisclosures/Windows-Wallpaper-Archive/main/Windows%2010%20RTM%20%28OLD%29%20Wallpapers/4K/Wallpaper/Windows/img0_3840x2160.jpg",
+  }),
   APOD: createArtworkHandler(async (signal, isAlt) => {
     const page = isAlt
       ? Math.ceil(
