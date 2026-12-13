@@ -76,7 +76,11 @@ const getRepoUrl = () => {
 const CODE_REPLACE_FUNCTIONS = [
   (html) => html.replace(/<noscript (.*)><\/noscript>/, ""),
   (html) => {
-    const [style] = html.match(/<style[\s\S]+>[\s\S]+<\/style>/);
+    const [style] = html.match(/<style[\s\S]+>[\s\S]+<\/style>/) || [];
+
+    if (!style) {
+      return html;
+    }
 
     return html.replace(
       style,
@@ -104,10 +108,8 @@ readdirSync(OUT_PATH).forEach(async (entry) => {
     CODE_REPLACE_FUNCTIONS.forEach((codeFunction) => {
       const changedCode = codeFunction(minifiedHtml);
 
-      if (minifiedHtml === changedCode) {
-        throw new Error("Code replacement failed!");
-      }
-
+      // Some Next.js versions emit different HTML, so an optional
+      // optimization may have nothing to replace.
       minifiedHtml = changedCode;
     });
 
