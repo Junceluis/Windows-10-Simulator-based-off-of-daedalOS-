@@ -1,6 +1,10 @@
 // @ts-check
 
 const isProduction = process.env.NODE_ENV === "production";
+const githubPagesBasePath =
+  process.env.GITHUB_PAGES === "true"
+    ? `/${process.env.GITHUB_REPOSITORY?.split("/")[1] ?? ""}`
+    : undefined;
 
 const bundleAnalyzer = process.env.npm_config_argv?.includes(
   "build:bundle-analyzer"
@@ -15,6 +19,7 @@ const webpack = require("webpack");
 const nextConfig = {
   agentRules: false,
   allowedDevOrigins: ["**.*"],
+  basePath: githubPagesBasePath,
   compiler: {
     reactRemoveProperties: isProduction,
     removeConsole: isProduction,
@@ -103,12 +108,12 @@ const nextConfig = {
     config.module.rules.push(
       {
         include: path.resolve(__dirname, "node_modules/Burn-My-Windows"),
-        test: /\.(frag|glsl|xml)$/,
+        test: /\\.(frag|glsl|xml)$/,
         type: "asset/source",
       },
       {
         include: path.resolve(__dirname, "node_modules/stockfish/bin"),
-        test: /\.(js|wasm)$/,
+        test: /\\.(js|wasm)$/,
         type: "asset/resource",
       }
     );
